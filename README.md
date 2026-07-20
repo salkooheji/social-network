@@ -103,7 +103,7 @@ Originally built as a five-person group project for the 01Edu curriculum by:
 
 - salkoohe
 - abalshaikh
-- kalatea
+- kalateya
 - aaloraif
 - salhamad
 
