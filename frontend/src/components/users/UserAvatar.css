@@ -1,0 +1,69 @@
+/* --- Vibrant, Animated User Avatar --- */
+.user-avatar-container {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(124,92,255,0.20);
+  animation: rise-in 0.25s ease both;
+}
+
+.user-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.user-avatar:hover {
+  box-shadow: 0 4px 16px rgba(124,92,255,0.33);
+  transform: scale(1.05);
+}
+
+.group-avatar-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-avatar-overlay svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 500px) {
+  .group-avatar-overlay {
+    width: 16px;
+    height: 16px;
+  }
+
+  .group-avatar-overlay svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Avatar responsiveness */
+@media (max-width: 400px) {
+  .user-avatar-container {
+    width: 50px;
+    height: 50px;
+  }
+
+  .group-avatar-overlay {
+    width: 14px;
+    height: 14px;
+  }
+
+  .group-avatar-overlay svg {
+    width: 9px;
+    height: 9px;
+  }
+}

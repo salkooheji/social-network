@@ -1,0 +1,302 @@
+/* ==========================================================================
+   DESIGN SYSTEM — single source of truth for the whole app.
+   Every other stylesheet consumes these tokens. No other file may declare
+   variables on :root.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---- Color: deep-ink base, one violet accent ---- */
+  --bg-0: #0b0d1c;            /* page background          */
+  --bg-1: #111531;            /* raised page areas        */
+  --surface: #1a1f45;         /* cards, panels            */
+  --surface-2: #232955;       /* nested / hover surfaces  */
+  --surface-3: #2c3368;       /* active surfaces          */
+
+  --text-0: #f3f4fc;          /* primary text             */
+  --text-1: #c0c5e2;          /* secondary text           */
+  --muted:  #949ac6;          /* placeholders, timestamps */
+
+  --accent: #7c5cff;          /* the one brand color      */
+  --accent-strong: #6a47f5;   /* hover / active           */
+  --accent-soft: rgba(124, 92, 255, 0.14); /* tints, pills */
+  --accent-2: #3f8cff;        /* links, secondary accent  */
+
+  --success: #34d399;
+  --danger:  #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --warning: #fbbf24;
+
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --ring: rgba(124, 92, 255, 0.45);
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+
+  /* ---- Shape & rhythm ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ---- Legacy aliases (old class rules still reference these) ---- */
+  --primary: var(--accent);
+  --primary-hover: var(--accent-strong);
+  --primary-color: var(--accent);
+  --primary-color-dark: var(--accent-strong);
+  --secondary: var(--surface-2);
+  --secondary-hover: var(--surface-3);
+  --background: var(--bg-0);
+  --card-bg: var(--surface);
+  --card-color: var(--surface);
+  --text-primary: var(--text-0);
+  --text-secondary: var(--text-1);
+  --text-color: var(--text-0);
+  --border-color: var(--border);
+  --error: var(--danger);
+  --shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-0);
+  /* Signature backdrop: two faint violet glows on deep ink. Fixed, subtle,
+     identical on every page. */
+  background-image:
+    radial-gradient(900px 600px at 15% -10%, rgba(124, 92, 255, 0.10), transparent 60%),
+    radial-gradient(800px 600px at 110% 15%, rgba(63, 140, 255, 0.07), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-0);
+}
+
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-0);
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+label {
+  color: var(--text-1);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-0);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+              transform 0.1s ease;
+}
+
+button:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Primary action — the only place the accent fills a surface */
+.btn-primary,
+button[type='submit'] {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.btn-primary:hover,
+button[type='submit']:hover {
+  background: var(--accent-strong);
+  border-color: transparent;
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: transparent;
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   Feedback
+   ========================================================================== */
+
+.error-message {
+  background: var(--danger-soft);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: var(--danger);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Scrollbars
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-0);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================================================
+   Motion — one shared, quiet entrance. Respects reduced-motion.
+   ========================================================================== */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

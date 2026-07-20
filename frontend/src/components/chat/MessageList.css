@@ -1,0 +1,292 @@
+.message-list {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  overflow-y: auto;
+  height: 100%;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(124,92,255,0.07);
+  animation: rise-in 0.25s ease both;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  margin-right: 20px;
+  max-width: 60%;  /* changed from 80% */
+  overflow-wrap: break-word; /* ensures long content breaks correctly */
+}
+
+
+
+.message.sent {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message.received {
+  align-self: flex-start;
+}
+
+.message-avatar {
+  display: flex;
+  margin-top: 4px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.message.sent .message-avatar {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.message-text {
+  padding: 12px 15px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  max-width: 100%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* (Old styles kept for reference; will be overridden below)
+.message.sent .message-text {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--text-0);
+  box-shadow: 0 2px 8px rgba(124,92,255,0.20);
+  border-bottom-right-radius: 5px;
+  animation: rise-in 0.25s ease both;
+}
+.message.received .message-text {
+  background-color: var(--surface);
+  color: var(--text-0);
+  border-bottom-left-radius: 5px;
+  border: 1px solid var(--border);
+}
+*/
+
+.message-time {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+  padding: 0 5px;
+  text-align: right;
+}
+
+/* (Old style kept for reference; will be overridden below)
+.message.sent .message-time {
+  color: rgba(4, 1, 1, 0.7);
+  text-align: left;
+}
+*/
+
+
+
+.event-message {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 20px;
+  margin: 12px 0;
+  max-width: 100%;       /* reduce width */
+  align-self: flex-start; /* align left like received messages */
+  color: var(--text-0);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.event-description {
+  font-size: 1rem;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.event-time {
+  font-size: 0.85rem;
+  color: var(--muted);
+  
+}
+
+.event-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.event-actions button {
+  background-color: var(--accent);
+  color: var(--text-0);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.event-actions button:hover {
+  background-color: var(--surface-2);
+}
+
+.event-response {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+/* Green for “Going” names */
+.going-name {
+  color: green;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+/* Red for “Not Going” names */
+.not-going-name {
+  color: red;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+/* Container spacing under the event bubble */
+.event-attendee-names {
+  margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+  .message {
+    max-width: 85%;
+    margin-right: 10px;
+  }
+
+  .message-text {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .message-time {
+    font-size: 10px;
+  }
+
+  .event-message {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  .event-title {
+    font-size: 1.1rem;
+  }
+
+  .event-description {
+    font-size: 0.95rem;
+  }
+
+  .event-time {
+    font-size: 0.75rem;
+  }
+
+  .event-actions button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ================================
+   HARD OVERRIDES: UNIFORM BUBBLES
+   ================================ */
+
+/* Make BOTH bubbles purple with white text */
+.message-text {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%) !important;
+  color: var(--text-0) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(124,92,255,0.20) !important;
+  border-radius: 18px !important;         /* same rounding on all corners */
+}
+
+/* Keep alignment differences only */
+.message.sent .message-text { text-align: left; }
+.message.received .message-text { text-align: left; }
+
+/* Make timestamps white for both sides */
+.message-time,
+.message.sent .message-time,
+.message.received .message-time {
+  color: var(--text-0) !important;
+  opacity: 0.9;
+}
+
+/* Optional: if you want timestamps aligned consistently under each bubble */
+.message.sent .message-time { text-align: left !important; }
+.message.received .message-time { text-align: right !important; }
+/* === Different colors for sent vs received bubbles === */
+
+/* Sent (right) bubble: purple */
+.message.sent .message-text {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%) !important;
+  color: var(--text-0) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(124,92,255,0.20) !important;
+  border-radius: 18px !important;
+}
+
+/* Received (left) bubble: cyan */
+.message.received .message-text {
+  background: var(--accent-2);
+  color: var(--text-0) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 198, 255, 0.3) !important;
+  border-radius: 18px !important;
+}
+
+/* Timestamps white for both */
+.message-time,
+.message.sent .message-time,
+.message.received .message-time {
+  color: var(--text-0) !important;
+  opacity: 0.9;
+}
+
+.message.sent .message-time { text-align: left !important; }
+.message.received .message-time { text-align: right !important; }
+
+/* RSVP attendee pills: avatar and name on one line */
+.attendee-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.attendee-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 12px 3px 4px;
+  font-size: 0.85rem;
+}
+
+/* Softer card edge, pulled off the chat wall */
+.event-message {
+  background: var(--surface-2);
+  border-color: var(--border);
+  margin-left: 12px;
+}

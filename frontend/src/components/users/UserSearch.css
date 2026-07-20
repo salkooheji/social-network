@@ -1,0 +1,106 @@
+/* components/users/UserSearch.css */
+.user-search-container {
+  position: relative;
+  margin-right: 20px;
+}
+
+.user-search-input {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-0);
+  width: 200px;
+  transition: all 0.3s ease;
+}
+
+.user-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.15);
+  width: 250px;
+}
+
+.user-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.user-search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin-top: 5px;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.user-search-result {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-search-result:hover {
+  background-color: rgba(124,92,255,0.2);
+}
+
+.user-search-name {
+  margin-left: 10px;
+  color: var(--text-1);
+}
+
+.search-loading,
+.no-search-results {
+  padding: 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* large screens */
+@media (max-width: 768px) {
+  .user-search-container {
+    margin-right: 10px;
+  }
+
+  .user-search-input {
+    width: 160px;
+  }
+
+  .user-search-input:focus {
+    width: 200px;
+  }
+}
+
+/* Small screens */
+@media (max-width: 500px) {
+  .user-search-input {
+    width: 120px;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+
+  .user-search-input:focus {
+    width: 160px;
+  }
+
+  .user-search-dropdown {
+    max-height: 200px;
+    font-size: 0.85rem;
+  }
+
+  .user-search-result {
+    padding: 8px;
+  }
+
+  .user-search-name {
+    font-size: 0.85rem;
+  }
+}

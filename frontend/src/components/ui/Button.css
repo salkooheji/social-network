@@ -1,0 +1,60 @@
+/* Buttons */
+.btn {
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(124,92,255,0.20);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--text-0);
+}
+.btn-primary:hover {
+  background: var(--accent-2);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-0);
+}
+.btn-secondary:hover {
+  background: var(--surface-3);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+.btn-outline:hover {
+  background: rgba(124,92,255,0.13);
+}
+
+@media (max-width: 500px) {
+  .btn {
+    padding: 8px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+}
+
+/* large screens */
+@media (max-width: 768px) {
+  .btn {
+    padding: 9px 15px;
+    font-size: 14px;
+  }
+}
+
+/* Small screens */
+@media (max-width: 400px) {
+  .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    width: 100%;           /* full width buttons */
+  }
+}

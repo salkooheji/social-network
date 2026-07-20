@@ -1,0 +1,342 @@
+.group-detail {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  color: var(--text-1);
+  background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  min-height: 100vh;
+}
+
+.loading-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.group-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(42, 10, 74, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.group-detail-header h2 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  color: var(--accent);
+  font-weight: 900;
+  text-shadow: 0 2px 8px rgba(124,92,255,0.4),
+    0 0 16px rgba(255, 97, 210, 0.35);
+}
+
+.group-detail-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.group-detail-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.members-btn,
+.join-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.members-btn {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--text-0);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(124,92,255,0.35);
+}
+
+.members-btn:hover {
+  background: linear-gradient(90deg, var(--accent-2) 0%, var(--accent) 100%);
+  transform: translateY(-2px);
+}
+
+.join-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.join-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.error-message {
+  background-color: rgba(255, 77, 77, 0.15);
+  color: var(--danger);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--danger);
+}
+
+.join-requests-section,
+.group-members-preview,
+.group-messages {
+  background: rgba(42, 10, 74, 0.6);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.join-requests-section h3,
+.group-members-preview h3,
+.group-messages h3 {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: 1.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.request-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s;
+}
+
+.request-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.requester-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.requester-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.requester-name {
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.request-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.accept-btn,
+.reject-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.accept-btn {
+  background: rgba(72, 187, 120, 0.2);
+  color: var(--success);
+  border: 1px solid rgba(72, 187, 120, 0.3);
+}
+
+.accept-btn:hover {
+  background: rgba(72, 187, 120, 0.3);
+  transform: translateY(-2px);
+}
+
+.reject-btn {
+  background: rgba(245, 101, 101, 0.2);
+  color: var(--danger);
+  border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+.reject-btn:hover {
+  background: rgba(245, 101, 101, 0.3);
+  transform: translateY(-2px);
+}
+
+.members-list-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.member-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s;
+}
+
+.member-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.member-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--accent);
+}
+
+.creator-badge {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--text-0);
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.group-messages {
+  min-height: 200px;
+}
+
+.no-messages {
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  padding: 30px;
+}
+
+.message-item {
+  padding: 15px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+  transition: all 0.2s;
+}
+
+.message-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(5px);
+}
+
+.message-item strong {
+  color: var(--accent);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .group-detail-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .group-detail-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .request-item {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .request-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 500px) {
+  .group-detail {
+    padding: 15px;
+  }
+
+  .group-detail-header,
+  .join-requests-section,
+  .group-members-preview,
+  .group-messages {
+    padding: 15px;
+  }
+
+  .group-detail-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .members-btn,
+  .join-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ultra small screens */
+@media (max-width: 400px) {
+  .group-detail-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .group-detail-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .members-btn,
+  .join-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .request-item {
+    padding: 12px;
+  }
+
+  .request-actions {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .accept-btn,
+  .reject-btn {
+    width: 100%;
+  }
+}

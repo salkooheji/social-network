@@ -1,0 +1,181 @@
+:root {
+  --n-dark-bg: var(--bg-1);
+  --n-panel-bg: var(--surface-2);
+  --n-bubble-bg: var(--surface); /* Changed to dark purple */
+  --n-border: var(--accent-2);
+  --n-cyan: var(--accent-2);
+}
+
+.notification-icon-container { position: relative; margin-right: 15px; }
+.notification-icon { background: none; border: none; cursor: pointer; position: relative; margin-top: 5px; }
+.notification-icon svg { width: 24px; height: 24px; fill: var(--text-0); }
+.notification-badge {
+  position: absolute; top: -5px; right: -5px;
+  background-color: var(--danger); color: var(--text-0); border-radius: 50%;
+  width: 18px; height: 18px; font-size: 12px; display: flex; align-items: center; justify-content: center;
+}
+
+/* PANEL: make it a flex column so the middle can scroll */
+.notification-panel {
+  position: absolute;
+  top: 50px; right: 20px;
+  width: 350px;
+  max-height: min(70vh, 560px);     /* clamp height */
+  background: var(--n-panel-bg);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 #00000066;
+  animation: rise-in 0.25s ease both;
+  border: 2px solid var(--n-border);
+  color: var(--text-0); /* Added white text color */
+
+  display: flex;
+  flex-direction: column;           /* KEY */
+  overflow: hidden;                 /* keep header/footer edges clean */
+}
+
+
+
+/* Sticky header/footer stay visible while list scrolls */
+.panel-header,
+.panel-footer {
+  background: var(--n-panel-bg);
+  z-index: 1;
+  color: var(--text-0); /* Added white text color */
+}
+.sticky { position: sticky; }
+.panel-header.sticky { top: 0; }
+.panel-footer.sticky { bottom: 0; }
+
+.panel-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px; border-bottom: 1px solid var(--n-border);
+}
+.panel-header h3 { margin: 0; font-size: 16px; color: var(--text-0); }
+.mark-all-read { background: none; border: none; color: var(--n-cyan); cursor: pointer; font-size: 14px; }
+.mark-all-read:disabled { color: var(--muted); }
+
+.notifications-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;     /* vertical scrolling */
+  overflow-x: hidden;   /* disable horizontal */
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  position: relative;
+}
+/* subtle top/bottom fade so scroll is obvious */
+.notifications-list::before,
+.notifications-list::after {
+  content: "";
+  position: sticky; left: 0; right: 0; height: 14px; pointer-events: none; z-index: 1;
+}
+.notifications-list::before { top: 0; background: linear-gradient(to bottom, rgba(36,24,74,1), rgba(36,24,74,0)); }
+.notifications-list::after  { bottom: 0; background: linear-gradient(to top, rgba(36,24,74,1), rgba(36,24,74,0)); }
+
+/* Nice, thin scrollbar */
+.notifications-list::-webkit-scrollbar { width: 10px; }
+.notifications-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 10px; }
+.notifications-list::-webkit-scrollbar-thumb {
+  background: var(--accent-2);
+  border-radius: 10px;
+  border: 2px solid rgba(36,24,74,0.9);
+}
+.notifications-list { scrollbar-width: thin; scrollbar-color: var(--accent-2) rgba(255,255,255,0.06); }
+
+.notification-item {
+  display: flex; padding: 12px 15px; cursor: pointer;
+  border-bottom: 1px solid var(--n-border);
+  background-color: var(--n-bubble-bg);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  color: var(--text-0); /* Added white text color */
+}
+.notification-item.unread { background-color: rgba(63, 140, 255, 0.2); } /* Lighter blue for unread */
+.notification-item:hover { 
+  background: rgba(63, 140, 255, 0.3); 
+  box-shadow: 0 2px 12px 0 rgba(0,0,0,0.3); 
+  transform: scale(1.02) translateX(4px); 
+}
+
+.notification-content { flex: 1; margin-left: 12px; }
+.notification-content p { margin: 0; font-size: 14px; color: var(--text-0); } /* White text */
+.notification-content p strong { color: var(--n-cyan); font-weight: 700; }
+.notification-time { font-size: 12px; color: var(--muted); margin-top: 4px; } /* Light gray for time */
+
+.action-buttons { display: flex; gap: 8px; margin-top: 8px; }
+.action-buttons button { 
+  padding: 4px 12px; 
+  border-radius: 4px; 
+  font-size: 13px; 
+  cursor: pointer; 
+  color: var(--text-0); /* White text for buttons */
+}
+.accept-btn { background-color: var(--n-border); border: none; }
+.reject-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); }
+
+.panel-footer {
+  padding: 10px 15px; text-align: center; border-top: 1px solid var(--n-border);
+}
+.panel-footer a { color: var(--n-cyan); }
+
+.empty-notifications { text-align: center; padding: 20px; color: var(--muted); } /* Light gray for empty state */
+
+/* (Mobile override kept, though you said PC/laptop) */
+@media (max-width: 500px) {
+  .notification-panel { width: 90vw; right: 5%; top: 60px; border-radius: 12px; }
+  .notification-content p { font-size: 13px; }
+  .notification-time { font-size: 11px; }
+  .action-buttons button { font-size: 12px; padding: 4px 10px; }
+}
+
+@media (max-width: 768px) {
+  .notification-panel {
+    width: 80vw;
+    right: 10%;
+    top: 60px;
+    border-radius: 14px;
+  }
+
+  .panel-header h3 { font-size: 15px; }
+  .notification-content p { font-size: 13px; }
+  .notification-time { font-size: 11px; }
+}
+
+/* Very small devices (≤400px) */
+@media (max-width: 400px) {
+  .notification-panel {
+    width: 75vw;
+    left: 7%;
+    top: 50px;
+    border-radius: 10px;
+  }
+
+  .panel-header,
+  .panel-footer {
+    padding: 8px 12px;
+  }
+
+  .panel-header h3 { font-size: 14px; }
+  .mark-all-read { font-size: 12px; }
+
+  .notification-item {
+    padding: 10px 12px;
+    flex-direction: column;   /* stack content vertically */
+    align-items: flex-start;
+  }
+
+  .notification-content {
+    margin-left: 0;
+    margin-top: 6px;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;          /* allow wrapping buttons */
+    gap: 6px;
+  }
+
+  .action-buttons button {
+    flex: 1;                  /* let buttons share width */
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}

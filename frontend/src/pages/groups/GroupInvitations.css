@@ -1,0 +1,169 @@
+/* src/pages/groups/GroupInvitations.css */
+.group-invitations-page {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: linear-gradient(135deg, var(--surface) 0%, var(--accent-strong) 100%);
+  min-height: 100vh;
+  color: var(--text-1);
+}
+
+.group-invitations-page h2 {
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.no-invitations {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.invitations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.invitation-card {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--accent-strong) 100%);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--accent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invitation-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.invitation-info h3 {
+  margin: 0 0 12px 0;
+  color: var(--text-0);
+  font-size: 20px;
+}
+
+.invitation-info p {
+  margin: 6px 0;
+  color: var(--text-1);
+}
+
+.invitation-date {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.invitation-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.accept-btn {
+  background: linear-gradient(135deg, var(--success) 0%, #20c997 100%);
+  color: var(--text-0);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.accept-btn:hover {
+  background: linear-gradient(135deg, var(--success) 0%, #1aa179 100%);
+  transform: scale(1.05);
+}
+
+.decline-btn {
+  background: linear-gradient(135deg, var(--danger) 0%, #e83e8c 100%);
+  color: var(--text-0);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.decline-btn:hover {
+  background: linear-gradient(135deg, var(--danger) 0%, #d91a72 100%);
+  transform: scale(1.05);
+}
+
+.error-message {
+  background: rgba(220, 53, 69, 0.2);
+  color: var(--danger);
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--danger);
+}
+
+/* Add to your existing GroupInvitations.css */
+.response-status {
+  margin-top: 10px;
+  padding: 8px;
+  background-color: rgba(169, 146, 254, 0.2);
+  border-radius: 4px;
+  border-left: 3px solid var(--accent);
+}
+
+.response-status p {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Update button styles for disabled state */
+.accept-btn:disabled,
+.decline-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Small phones */
+@media (max-width: 500px) {
+  .invitation-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .invitation-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .accept-btn,
+  .decline-btn {
+    flex: 1;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+  }
+
+  .invitation-info h3 {
+    font-size: 1rem;
+  }
+
+  .invitation-info p {
+    font-size: 0.85rem;
+  }
+}

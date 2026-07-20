@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - backend_data:/app/data
+      - backend_uploads:/app/uploads
+    environment:
+      - DB_PATH=/app/data/socialnetwork.db
+      - MIGRATIONS_PATH=file:///app/pkg/db/migrations/sqlite
+      - UPLOADS_PATH=/app/uploads
+    networks:
+      - social-network
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - social-network
+
+volumes:
+  backend_data:
+  backend_uploads:
+
+networks:
+  social-network:
+    driver: bridge

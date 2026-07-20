@@ -1,0 +1,359 @@
+/* =========================
+   Theme tokens (Enhanced)
+   ========================= */
+.profile-container,
+.profile-edit-container {
+  --bg-0: var(--bg-0);
+  --bg-1: var(--bg-1);
+  --bg-2: var(--surface);
+  --text-0: #ffffff;
+  --text-1: var(--text-1);
+  --muted: var(--muted);
+  --accent: var(--accent);
+  /* purple */
+  --accent-2: var(--accent-2);
+  /* blue */
+  --ring: rgba(130, 87, 229, 0.45);
+  --border: rgba(255, 255, 255, 0.10);
+  --shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+  --radius: 16px;
+
+  /* New tokens for consistency */
+  --card-bg: rgba(42, 10, 74, 0.6);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-hover: rgba(124,92,255,0.35);
+  --gradient-primary: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  --gradient-secondary: linear-gradient(90deg, var(--accent-2) 0%, var(--accent) 100%);
+}
+
+/* =========================
+     Page backgrounds (match Feed)
+     ========================= */
+.profile-container,
+.profile-edit-container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 5rem clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  color: var(--text-0);
+  display: flex;
+  justify-content: center;
+}
+
+/* Centered content area for Profile page */
+.profile-main {
+  width: 100%;
+  max-width: 920px;
+}
+
+/* =========================
+     Profile header / card
+     ========================= */
+.profile-top {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-edit-link {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.edit-button {
+  appearance: none;
+  background: var(--gradient-primary);
+  border: 1px solid var(--card-border);
+  color: var(--text-0);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.edit-button:hover {
+  background: var(--gradient-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124,92,255,0.35);
+}
+
+.edit-button:active {
+  transform: translateY(1px);
+}
+
+/* Pop card around UserProfile */
+.user-profile {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  padding: 18px 20px;
+  transition: all 0.3s ease;
+}
+
+.user-profile:hover {
+  border-color: var(--card-hover);
+  box-shadow: 0 8px 32px rgba(124,92,255,0.35);
+}
+
+.user-profile::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(130, 87, 229, 0.18);
+}
+
+/* =========================
+     Profile feed (keeps post cards light)
+     ========================= */
+.profile-feed {
+  margin-top: 1rem;
+}
+
+.section-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 4px rgba(124,92,255,0.3);
+}
+
+.private-posts-message,
+.not-found,
+.error-message,
+.loading-spinner {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 18px 20px;
+  color: var(--text-0);
+  transition: all 0.3s ease;
+}
+
+.private-posts-message:hover,
+.not-found:hover,
+.error-message:hover,
+.loading-spinner:hover {
+  border-color: var(--card-hover);
+  box-shadow: 0 8px 32px rgba(124,92,255,0.35);
+}
+
+.no-posts {
+  color: var(--muted);
+  text-align: center;
+  padding: 1.25rem 0;
+}
+
+/* =========================
+     Edit Profile (centered)
+     ========================= */
+.profile-edit-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.profile-edit-container h1 {
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(124,92,255,0.3);
+}
+
+/* Centered card form */
+.profile-edit-form {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.profile-edit-form:hover {
+  border-color: var(--card-hover);
+  box-shadow: 0 8px 32px rgba(124,92,255,0.35);
+}
+
+/* Labels / inputs contrast */
+.form-group {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-0);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--card-hover);
+  box-shadow: 0 0 0 4px rgba(130, 87, 229, 0.10);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Actions */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.form-actions button {
+  appearance: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+}
+
+.form-actions button[type="button"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-1);
+  border: 1px solid var(--card-border);
+}
+
+.form-actions button[type="button"]:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.form-actions button[type="submit"] {
+  background: var(--gradient-primary);
+  border: none;
+  color: var(--text-0);
+  box-shadow: 0 2px 8px rgba(124,92,255,0.35);
+}
+
+.form-actions button[type="submit"]:hover {
+  background: var(--gradient-secondary);
+  transform: translateY(-2px);
+}
+
+.form-actions button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* =========================
+     Posts Grid
+     ========================= */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Responsive: fewer columns on smaller screens */
+@media (max-width: 768px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.error-message {
+  background-color: rgba(255, 77, 77, 0.15);
+  color: var(--danger);
+  border-left: 4px solid var(--danger);
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .profile-container {
+    padding: 3rem 1rem;
+  }
+
+  .edit-button {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .profile-edit-form {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .profile-edit-form {
+    padding: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

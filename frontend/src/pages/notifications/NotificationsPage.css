@@ -1,0 +1,249 @@
+/* ================================
+   Notifications Page — Dark Theme
+   Scoped to .notifications-page
+   ================================ */
+
+:root {
+  --np-bg-0: var(--bg-1);
+  --np-bg-1: var(--bg-0);
+  --np-panel: var(--surface);
+  --np-panel-2: var(--surface);
+  --np-text: #ffffff;
+  --np-muted: var(--muted);
+  --np-border: rgba(255, 255, 255, 0.10);
+  --np-accent-1: var(--accent);
+  /* purple */
+  --np-accent-2: var(--accent-2);
+  /* blue */
+  --np-cyan: var(--accent-2);
+  --np-shadow: 0 22px 50px rgba(0, 0, 0, .55);
+  --np-radius: 16px;
+}
+
+/* Page shell */
+.notifications-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  min-height: 100vh;
+  color: var(--np-text);
+  background:
+    radial-gradient(1200px 800px at 20% -10%, rgba(63, 140, 255, 0.10), transparent),
+    radial-gradient(1000px 700px at 110% 20%, rgba(130, 87, 229, 0.12), transparent),
+    linear-gradient(180deg, var(--np-bg-0) 0%, var(--np-bg-1) 100%);
+  
+}
+
+
+
+/* Header */
+.notifications-page .page-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--np-border);
+}
+
+.notifications-page .page-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: var(--np-text);
+  text-shadow: 0 2px 16px rgba(130, 87, 229, .25);
+}
+
+/* List panel */
+.notifications-page .notifications-list {
+  background: linear-gradient(180deg, var(--np-panel) 0%, var(--np-panel-2) 100%);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius);
+  box-shadow: var(--np-shadow), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+  overflow: hidden;
+  animation: rise-in 0.25s ease both;
+}
+
+
+
+/* Empty state */
+.notifications-page .empty-state {
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  color: var(--np-muted);
+  background: transparent;
+  font-size: 1rem;
+}
+
+/* Items (uses NotificationItem markup) */
+.notifications-page .notification-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--np-border);
+  background: transparent;
+  cursor: pointer;
+  transition: background .15s ease, transform .07s ease, box-shadow .15s ease;
+}
+
+.notifications-page .notification-item:last-child {
+  border-bottom: none;
+}
+
+.notifications-page .notification-item.unread {
+  background: rgba(130, 87, 229, 0.10);
+  /* subtle purple tint */
+  border-left: 3px solid var(--np-cyan);
+  /* cyan indicator */
+}
+
+.notifications-page .notification-item:hover {
+  background: linear-gradient(90deg, rgba(130, 87, 229, .18), rgba(63, 140, 255, .18));
+  box-shadow: 0 4px 14px rgba(130, 87, 229, .25);
+  transform: translateX(3px);
+}
+
+/* Avatar used by <UserAvatar> */
+.notifications-page .notification-avatar,
+.notifications-page .notification-item img {
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--np-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+/* Content */
+.notifications-page .notification-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: 4px;
+  color: var(--np-text);
+}
+
+.notifications-page .notification-content p {
+  margin: 0;
+  font-size: .97rem;
+  line-height: 1.45;
+  color: var(--np-text);
+}
+
+.notifications-page .notification-content p strong {
+  color: var(--np-cyan);
+  font-weight: 800;
+}
+
+.notifications-page .notification-time {
+  margin-top: 4px;
+  font-size: .8rem;
+  color: var(--np-muted);
+}
+
+/* Optional badge style if you show types/labels */
+.notifications-page .notification-badge {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .2rem .5rem;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text-0);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--np-accent-1), var(--np-accent-2));
+  box-shadow: 0 6px 18px rgba(130, 87, 229, .35);
+}
+
+/* Actions row (if used inside items on this page) */
+.notifications-page .notification-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.notifications-page .notification-actions .btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid var(--np-border);
+  color: var(--np-text);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: transform .07s, filter .2s, border-color .2s, box-shadow .2s;
+}
+
+.notifications-page .notification-actions .btn:hover {
+  border-color: rgba(0, 229, 255, .35);
+  box-shadow: 0 6px 18px rgba(63, 140, 255, .35);
+}
+
+.notifications-page .notification-actions .btn-primary {
+  background: linear-gradient(90deg, var(--np-accent-1), var(--np-accent-2));
+  color: var(--text-0);
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, .08);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .notifications-page {
+    padding: 1rem;
+  }
+
+  .notifications-page .page-header h1 {
+    font-size: 1.35rem;
+    text-align: center;
+    margin-top: .4rem;
+  }
+
+  .notifications-page .notification-item {
+    padding: 12px;
+    flex-direction: column;
+  }
+
+  .notifications-page .notification-avatar,
+  .notifications-page .notification-item img {
+    margin-bottom: .6rem;
+  }
+
+  .notifications-page .notification-actions {
+    margin-top: .6rem;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
+
+.notifications-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+  color: var(--np-text);
+  background:
+    radial-gradient(1200px 800px at 20% -10%, rgba(63, 140, 255, 0.10), transparent),
+    radial-gradient(1000px 700px at 110% 20%, rgba(130, 87, 229, 0.12), transparent),
+    linear-gradient(180deg, var(--np-bg-0) 0%, var(--np-bg-1) 100%);
+  background-attachment: fixed;
+  /* keeps it covering on scroll */
+  
+}
+
+@media (max-width: 500px) {
+  .notifications-page .page-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .notifications-page .notification-item {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .notifications-page .notification-content p {
+    font-size: 0.9rem;
+  }
+
+  .notifications-page .notification-time {
+    font-size: 0.75rem;
+  }
+
+  .notifications-page .notification-actions .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS post_recipients;
+DROP TABLE IF EXISTS posts;
+DROP TABLE IF EXISTS followers;

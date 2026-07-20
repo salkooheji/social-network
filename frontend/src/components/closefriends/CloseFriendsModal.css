@@ -1,0 +1,317 @@
+/* components/closefriends/CloseFriendsModal.css */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.close-friends-modal {
+  background: var(--bg-1);
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  z-index: 10000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  background: var(--bg-1);
+  z-index: 1;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--accent);
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--text-0);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+.modal-body {
+  max-height: calc(100vh - 180px); /* Account for header and footer */
+  overflow-y: auto;
+}
+.modal-description {
+  color: var(--muted);
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(42, 10, 74, 0.6);
+  transition: background-color 0.2s;
+}
+
+.user-item:hover {
+  background: rgba(42, 10, 74, 0.8);
+}
+
+.friend-selector {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+}
+
+.friend-selector input[type="checkbox"] {
+  margin-right: 15px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.user-info-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.close-friends-modal .user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 2px solid var(--accent);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: bold;
+  color: var(--text-1);
+  margin-bottom: 4px;
+}
+
+.user-username {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.loading,
+.no-users {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+}
+
+.error-message {
+  background: rgba(255, 0, 0, 0.1);
+  color: var(--danger);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  bottom: 0;
+  background: var(--bg-1);
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-start;
+  }
+  
+  .close-friends-modal {
+    max-height: calc(100vh - 20px);
+    padding: 15px;
+  }
+  
+  .modal-body {
+    max-height: calc(100vh - 150px);
+  }
+  
+  .modal-header {
+    position: relative;
+  }
+  
+  .modal-actions {
+    position: relative;
+    flex-direction: column;
+  }
+  
+  .cancel-btn, .save-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .modal-backdrop {
+    padding: 5px;
+  }
+  
+  .close-friends-modal {
+    padding: 12px;
+    border-radius: 10px;
+  }
+  
+  .modal-header {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  
+  .close-button {
+    align-self: flex-end;
+  }
+}
+
+.cancel-btn, .save-btn {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-0);
+}
+
+.save-btn {
+  background: var(--accent);
+  color: var(--text-0);
+}
+
+.save-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b48aff 0%, var(--accent-strong) 100%);
+  transform: translateY(-2px);
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .close-friends-modal {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .user-item {
+    padding: 8px;
+  }
+
+  .close-friends-modal .user-avatar {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+  }
+
+  .user-name {
+    font-size: 0.95rem;
+  }
+
+  .user-username {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .close-friends-modal {
+    max-height: 90vh;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .close-button {
+    font-size: 20px;
+  }
+
+  .friend-selector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .friend-selector input[type="checkbox"] {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .cancel-btn, .save-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,168 @@
+:root{
+  --mi-bg: rgba(18,21,52,0.9);
+  --mi-border: rgba(255,255,255,0.10);
+  --mi-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --mi-ring: rgba(130,87,229,0.35);
+  --mi-accent-1:var(--accent); /* purple */
+  --mi-accent-2:var(--accent-2); /* blue */
+  --mi-text:#ffffff;
+  --mi-muted:var(--muted);
+}
+
+/* Container form */
+.message-input {
+  position: relative;           /* anchor emoji picker */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--mi-bg);
+  border: 1px solid var(--mi-border);
+  box-shadow: var(--mi-shadow), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  backdrop-filter: blur(8px);
+  animation: rise-in 0.25s ease both;
+}
+
+/* subtle entrance */
+
+
+/* Input field */
+.message-input input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 6px;
+  font-size: 15px;
+  outline: none;
+  color: var(--mi-text);
+}
+
+.message-input input::placeholder {
+  color: var(--mi-muted);
+}
+
+/* Generic icon button */
+.message-input .icon-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--mi-border);
+  border-radius: 12px;
+  background: var(--surface-3);
+  color: var(--mi-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .07s ease, filter .2s ease, border-color .2s ease;
+}
+
+.message-input .icon-btn:hover {
+  filter: brightness(1.08);
+  border-color: var(--mi-ring);
+}
+
+.message-input .icon-btn:active {
+  transform: translateY(1px);
+}
+
+/* Emoji button uses icon-btn base */
+.emoji-button {
+  composes: icon-btn;
+}
+
+/* Create event button uses icon-btn base, with brighter fill */
+.create-event-button {
+  composes: icon-btn;
+  background: var(--accent-2);
+  border-color: rgba(0,0,0,0.2);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Send button: prominent gradient pill */
+.message-input .send-btn {
+  min-width: 44px;
+  height: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--mi-accent-1), var(--mi-accent-2));
+  color: var(--text-0);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(130,87,229,0.35);
+  cursor: pointer;
+  transition: transform .07s ease, filter .2s ease, box-shadow .2s ease;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.message-input .send-btn:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 8px 22px rgba(130,87,229,0.45);
+}
+
+.message-input .send-btn:active {
+  transform: translateY(1px);
+}
+
+.message-input .send-btn[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+  filter: none;
+  box-shadow: none;
+}
+
+/* Unify SVG sizing */
+.message-input button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Emoji picker panel */
+.emoji-picker-container {
+  position: absolute;
+  bottom: 56px;          /* sits above the bar */
+  left: 8px;
+  right: auto;
+  z-index: 5;
+  border-radius: 12px;
+  overflow: hidden;      /* round corners */
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+}
+
+/* Smaller view tweaks */
+@media (max-width: 600px) {
+  .message-input {
+    padding: 8px 10px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .message-input input {
+    font-size: 14px;
+    padding: 8px 4px;
+  }
+
+  .emoji-button,
+  .create-event-button,
+  .send-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .create-event-button { font-size: 1rem; }
+
+  .message-input button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .emoji-picker-container {
+    bottom: 52px;
+    left: 6px;
+  }
+}

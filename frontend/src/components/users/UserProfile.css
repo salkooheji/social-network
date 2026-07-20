@@ -1,0 +1,295 @@
+/* --- Vibrant, Animated User Profile Card --- */
+.user-profile {
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  width: 100%;
+  box-sizing: border-box;
+  animation: rise-in 0.25s ease both;
+  position: relative;
+  z-index: 10;
+  border: 1px solid var(--border);
+}
+
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 20px;
+  padding: 20px 20px 0 20px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(168, 146, 254, 0.3);
+  animation: rise-in 0.25s ease both;
+  margin-top: 15px;
+}
+
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  margin-top: 15px;
+}
+
+.profile-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text-0); /* White text */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  word-break: break-word;
+}
+
+.username {
+  margin: 5px 0;
+  color: var(--text-1); /* Light gray for contrast */
+  font-size: 0.9rem;
+}
+
+.bio {
+  margin: 10px 0 0 0;
+  color: var(--text-0); /* White text */
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+  padding: 15px 20px;
+  border-top: 1px solid var(--surface);
+  border-bottom: 1px solid var(--surface);
+  background: rgba(0,0,0,0.35);
+}
+
+.stat {
+  text-align: center;
+  padding: 0 5px;
+  overflow: hidden;
+}
+
+.stat-number {
+  display: block;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--text-0); /* White text */
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted); /* Light gray for contrast */
+}
+
+.follow-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: var(--text-0); /* White text */
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(168, 146, 254, 0.3);
+  margin: 0 20px;
+}
+
+.follow-btn:hover {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  transform: translateY(-2px);
+}
+
+.follow-btn.following {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-0); /* White text */
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.follow-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.check-icon {
+  font-size: 1rem;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 20px 20px 20px;
+  position: relative;
+  z-index: 20;
+}
+
+.message-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%);
+  color: var(--text-0); /* White text */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.message-btn:hover {
+  background: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.edit-profile-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%);
+  color: var(--text-0); /* White text */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-profile-btn:hover {
+  background: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.follow-btn.following:hover {
+  background: rgba(220, 53, 69, 0.2);
+  color: transparent;
+  cursor: pointer;
+}
+
+.follow-btn.following:hover > * {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.follow-btn.following:hover::after {
+  content: "Unfollow";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  pointer-events: auto;
+  opacity: 1;
+  z-index: 10;
+}
+
+.dob {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: var(--muted); /* Light gray for contrast */
+  padding: 0 20px;
+}
+
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px 15px 0 15px;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0;
+  }
+
+  .profile-info h2 {
+    font-size: 1.2rem;
+  }
+
+  .bio {
+    font-size: 0.85rem;
+  }
+
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 15px;
+  }
+
+  .follow-btn,
+  .message-btn,
+  .edit-profile-btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    margin: 0 15px;
+  }
+  
+  .profile-actions {
+    padding: 0 15px 15px 15px;
+  }
+  
+  .dob {
+    padding: 0 15px;
+  }
+}
+.clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clickable:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Extra small screens */
+@media (max-width: 400px) {
+  .profile-header {
+    gap: 12px;
+    padding: 12px 12px 0 12px;
+  }
+
+  .profile-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .profile-info h2 {
+    font-size: 1rem;
+  }
+
+  .bio {
+    font-size: 0.8rem;
+  }
+
+  .profile-stats {
+    grid-template-columns: 1fr;  /* stack stats */
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .follow-btn,
+  .message-btn,
+  .edit-profile-btn {
+    width: 100%;
+    margin: 5px 0;
+    font-size: 0.85rem;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

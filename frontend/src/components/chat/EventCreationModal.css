@@ -1,0 +1,326 @@
+/* ================================
+   Event Creation Modal (Light + Dark)
+   File: EventCreationModal.css
+   ================================ */
+
+/* ---------- Design Tokens ---------- */
+.modal-backdrop {
+  /* Layout */
+  --modal-width: 420px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 6px 30px rgba(0, 0, 0, 0.18);
+
+  /* Spacing */
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  /* Typography */
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+
+  /* Light theme colors */
+  --bg-backdrop: rgba(5, 7, 18, 0.6);
+  --bg-modal: var(--surface);
+  --bg-surface: var(--surface-2);
+  --border: rgba(255,255,255,0.08);
+  --text: var(--text-0);
+  --muted: #949ac6;
+  --placeholder: #949ac6;
+
+  /* Brand / Actions */
+  --primary: var(--accent);
+  --primary-600: var(--accent-strong);
+  --primary-700: var(--accent-strong);
+
+  /* States */
+  --error: var(--danger);
+  --error-bg: var(--danger-soft);
+  --focus: var(--accent);
+
+  /* Inputs */
+  --input-bg: var(--bg-1);
+  --input-border: rgba(255,255,255,0.10);
+  --input-border-hover: rgba(255,255,255,0.18);
+  --input-border-focus: var(--focus);
+}
+
+/* Optional: manual dark mode hook (wrap a parent in .dark) */
+.dark {
+  color-scheme: dark;
+}
+
+/* ---------- Backdrop ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-backdrop);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  /* Soft blur for depth */
+  backdrop-filter: saturate(120%) blur(4px);
+}
+
+/* Reduce motion if user prefers */
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop {
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Modal ---------- */
+.event-creation-modal {
+  background: var(--bg-modal);
+  width: min(94vw, var(--modal-width));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  border: 1px solid var(--border);
+}
+
+/* ---------- Header ---------- */
+.modal-header {
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-surface);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* ---------- Close Button ---------- */
+.close-button {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: background-color 120ms ease, color 120ms ease, transform 80ms ease;
+}
+
+.close-button:hover {
+  background: rgba(127, 135, 147, 0.1);
+  color: var(--text);
+}
+
+.close-button:active {
+  transform: scale(0.98);
+}
+
+.close-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Body ---------- */
+.modal-body {
+  padding: var(--space-4);
+  flex-grow: 1;
+  color: var(--text);
+}
+
+.error-message {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid color-mix(in oklab, var(--error), black 10%);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Form ---------- */
+.form-group {
+  margin-bottom: var(--space-4);
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.form-group input[type="text"],
+.form-group input[type="datetime-local"],
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: var(--fs-md);
+  color: var(--text);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.form-group input[type="text"]::placeholder,
+.form-group input[type="datetime-local"]::placeholder,
+.form-group textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.form-group input[type="text"]:hover,
+.form-group input[type="datetime-local"]:hover,
+.form-group textarea:hover {
+  border-color: var(--input-border-hover);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="datetime-local"]:focus,
+.form-group textarea:focus {
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus), transparent 70%);
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.45;
+}
+
+/* ---------- Footer / Buttons ---------- */
+.modal-footer {
+  padding: var(--space-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  background: var(--bg-surface);
+}
+
+/* Base button */
+.cancel-button,
+.create-button {
+  padding: 10px 16px;
+  font-size: var(--fs-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease, color 120ms ease, transform 80ms ease, border-color 120ms ease;
+  user-select: none;
+}
+
+/* Secondary */
+.cancel-button {
+  background-color: transparent;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.cancel-button:hover {
+  background-color: rgba(127, 135, 147, 0.08);
+  color: var(--text);
+}
+
+.cancel-button:active {
+  transform: translateY(1px);
+}
+
+.cancel-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Primary */
+.create-button {
+  background-color: var(--primary);
+  color: var(--text-0);
+  border-color: transparent;
+}
+
+.create-button:hover {
+  background-color: var(--primary-600);
+}
+
+.create-button:active {
+  transform: translateY(1px);
+  background-color: var(--primary-700);
+}
+
+.create-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Small Screens ---------- */
+@media (max-width: 500px) {
+  .event-creation-modal {
+    width: 92%;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: var(--space-3);
+  }
+
+  .modal-header h2 {
+    font-size: 1.05rem;
+  }
+
+  .cancel-button,
+  .create-button {
+    font-size: 0.95rem;
+    padding: 8px 14px;
+  }
+}
+
+/* ---------- Accessibility niceties ---------- */
+.event-creation-modal:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--focus), transparent 60%), var(--shadow-md);
+}
+
+/* Optional: scroll styling inside modal body (for long content) */
+.modal-body {
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--input-border-hover) transparent;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--input-border-hover);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
