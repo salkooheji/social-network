@@ -101,10 +101,10 @@ Things this project taught us the hard way:
 
 Originally built as a five-person group project for the 01Edu curriculum by:
 
-- NAME_1
-- NAME_2
-- NAME_3
-- NAME_4
-- NAME_5
+- salkoohe
+- abalshaikh
+- kalatea
+- aaloraif
+- salhamad
 
 This repository is the finished project with a fully redesigned UI and a round of deep bug fixes (WebSocket lifecycle, notification delivery, session data, and seed tooling).
